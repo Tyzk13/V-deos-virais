@@ -4,3 +4,5 @@ __pycache__/
 vozes/
 build/
 videos/*_previa.png
+# vídeos novos vão para os Releases do GitHub (scripts/publicar_release.py)
+videos/*.mp4

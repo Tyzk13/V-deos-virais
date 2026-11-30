@@ -24,9 +24,10 @@ Para ler uma função: Read com `offset` = linha e `limit` ≈ 40–80. Não lei
 | `gerador/render.py` | 567 | 23 KB |
 | `gerar.py` | 56 | 2 KB |
 | `roteiros/__init__.py` | 1 | 0 KB |
-| `roteiros/ia_dominou.py` | 135 | 9 KB |
-| `roteiros/ilha_canibais.py` | 138 | 8 KB |
-| `roteiros/naruto_presidente.py` | 146 | 9 KB |
+| `roteiros/ia_dominou.py` | 137 | 9 KB |
+| `roteiros/ilha_canibais.py` | 140 | 9 KB |
+| `roteiros/naruto_presidente.py` | 148 | 9 KB |
+| `scripts/mapa_do_codigo.py` | 78 | 5 KB |
 
 Outros textos: `CLAUDE.md`, `README.md`, `videos/ia_dominou.srt`, `videos/ia_dominou_legenda_post.txt`, `videos/ia_dominou_roteiro.txt`, `videos/ilha_canibais.srt`, `videos/ilha_canibais_legenda_post.txt`, `videos/ilha_canibais_roteiro.txt`, `videos/naruto_presidente.srt`, `videos/naruto_presidente_legenda_post.txt`, `videos/naruto_presidente_roteiro.txt`
 

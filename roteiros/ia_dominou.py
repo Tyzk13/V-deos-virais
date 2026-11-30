@@ -4,6 +4,8 @@ from gerador.personagens import VOCE_MOLETOM, ROBO_MAU, figurante
 
 TITULO = "E se a IA dominasse o mundo"
 ARQUIVO = "ia_dominou"
+TEMA = "tecnologia"
+GANCHO = "e_se_mundo"
 HUMOR, BPM = "tensao", 92
 LEGENDA_POST = ("E se a IA dominasse o mundo? 🤖 Espera o final... "
                 "#ese #ia #inteligenciaartificial #animação #historia #fy #viral")

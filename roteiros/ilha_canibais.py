@@ -7,6 +7,8 @@ from gerador.personagens import VOCE, VOCE_CHEF, PILOTO, CAPITAO, CHEFE, nativo,
 
 TITULO = "E se você fosse parar numa ilha de c*nib*is"
 ARQUIVO = "ilha_canibais"
+TEMA = "sobrevivencia"
+GANCHO = "e_se_voce"
 HUMOR, BPM = "aventura", 100
 LEGENDA_POST = ("E se você caísse numa ilha de 🤐🍖? O final é inesperado 😳 "
                 "#ese #animação #historia #ilha #sobrevivencia #humor #fy #viral")

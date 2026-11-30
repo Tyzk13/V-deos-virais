@@ -6,6 +6,17 @@ amarelo, cortes rápidos com zoom, trilha sonora e efeitos.
 
 Tudo é gerado por código: desenhos, voz, música e efeitos. Não usa banco de imagens nem API paga.
 
+## Rotina automática: 2 vídeos por dia útil
+
+Toda manhã de segunda a sexta, uma tarefa agendada do Claude:
+1. lê `desempenho/metricas.csv` e gera `desempenho/RELATORIO.md`, com o ranking dos vídeos, dos temas e dos ganchos;
+2. escolhe 2 ideias de `pauta/ideias.csv`: cerca de 70% seguem o que deu certo e 30% testam temas novos;
+3. escreve os roteiros, renderiza com voz sintética e entrega os vídeos no branch `entregas` (README com links);
+4. põe os horários em `agenda/AGENDA.md` (12:00 e 19:00).
+
+Você posta e, 2 a 3 dias depois, preenche os números de cada vídeo em `desempenho/metricas.csv`.
+São esses números que fazem os próximos vídeos seguirem o que funciona. Passo a passo: `docs/ROTINA_DIARIA.md`.
+
 ## Vídeos prontos (`videos/`)
 
 | Arquivo | Ideia | Duração |

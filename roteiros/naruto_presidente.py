@@ -4,6 +4,8 @@ from gerador.personagens import NARUTO, NARUTO_PRES, figurante, politico
 
 TITULO = "E se o Naruto fosse presidente do Brasil"
 ARQUIVO = "naruto_presidente"
+TEMA = "anime"
+GANCHO = "e_se_personagem"
 HUMOR, BPM = "alegre", 104
 LEGENDA_POST = ("E se o Naruto fosse presidente do Brasil? 🍥🇧🇷 Você votaria nele? "
                 "#naruto #ese #animação #anime #brasil #humor #fy #viral")
