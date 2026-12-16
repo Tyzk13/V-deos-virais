@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ficha Paranormal</title>
+<meta name="claude:search" content="Ficha de personagem digital para o RPG de investigação paranormal: lista de agentes com foto, atributos em pentagrama, perícias com rolagem de d20, combate, inventário com patente e carga, habilidades e rituais. Tema escuro com destaques roxos, pensado para celular. Também guarda campanhas, ameaças e conteúdo homebrew.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121212;--p:#212121;--p2:#0b0b0b;--ink:#fff;--mut:#9e9e9e;--acc:#a046ff;--ok:#4caf50}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=number]{-moz-appearance:textfield}input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+svg{display:block}
+#burger{position:fixed;top:0;left:0;width:52px;height:54px;background:var(--p2);border:0;border-radius:0 0 10px 0;color:#fff;z-index:20;display:grid;place-items:center}
+main{max-width:820px;margin:0 auto;padding:62px 16px 120px}
+h2{font-size:26px;margin:28px 0 16px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:2px;font-weight:700;font-size:17px;padding:8px 14px;min-height:44px}
+.btn.ghost{background:transparent;border:1px solid var(--acc);color:#cfcfcf}
+.btn.sm{font-size:15px;font-weight:500;min-height:38px;padding:6px 12px}
+.btn.red{background:#8a1c1c}
+.tr{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin:8px 0 20px;align-items:center}
+.icon{background:none;border:0;color:#fff;width:44px;height:44px;display:grid;place-items:center;padding:0}
+.line{width:100%;background:none;border:0;border-bottom:1px solid #ddd;color:#fff;font-size:18px;padding:8px 4px;border-radius:0}
+.line::placeholder{color:#8a8a8a}
+.box{background:none;border:1px solid #fff;color:#fff;width:64px;height:46px;text-align:center;font-weight:700;font-size:17px;border-radius:0;display:inline-grid;place-items:center}
+.box.w{width:auto;min-width:150px;padding:0 14px;font-weight:400}
+select.box{appearance:none;background:var(--bg)}
+.cap{color:var(--mut);font-weight:700;font-size:15px;text-transform:uppercase;margin:22px 0 10px;display:block}
+.boxes{display:flex;gap:14px;flex-wrap:wrap}
+.search{display:flex;align-items:center;background:var(--p);border-radius:4px;padding:0 14px;gap:14px;margin:12px 0}
+.search input{flex:1;background:none;border:0;font-size:19px;padding:14px 0;outline:0}
+.search input::placeholder{color:#8a8a8a}
+.card{display:flex;background:var(--p);border-radius:4px;margin:16px 0;min-height:160px;overflow:hidden}
+.card img{width:38%;max-width:220px;flex:none;object-fit:cover;background:#333}
+.card .cb{flex:1;padding:12px 16px 14px;display:flex;flex-direction:column;position:relative}
+.card .gear{position:absolute;top:4px;right:4px}
+.card h3{font-size:clamp(24px,6vw,32px);font-weight:400;margin:14px 40px 0 0;line-height:1.15;overflow-wrap:anywhere}
+.card p{margin:4px 0 8px;font-size:19px}
+.card small{color:#bbb;font-size:15px}
+.card .btn{align-self:flex-end;margin-top:auto}
+.acc{background:var(--p);border-radius:4px;margin:12px 0}
+.acc-h{display:flex;align-items:center;gap:10px;padding:8px 12px;min-height:72px}
+.chev{background:none;border:0;color:var(--acc);width:52px;height:48px;display:grid;place-items:center;flex:none}
+.chev.up svg{transform:rotate(180deg)}
+.acc-h .t{flex:1}
+.acc-h b{display:block;font-size:19px;overflow-wrap:anywhere}
+.acc-h small{font-size:16px;display:flex;flex-wrap:wrap;gap:0 22px}
+.acc-h em{color:var(--acc);font-style:normal}
+.acc-b{padding:0 16px 16px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.acc-b .full{grid-column:1/-1}
+.fld{display:grid;gap:4px}
+.fld span{color:var(--mut);font-size:13px}
+.fld input,.fld select,.fld textarea,textarea.ta{background:#161616;border:1px solid #444;border-radius:4px;padding:10px;font-size:16px;width:100%}
+textarea{resize:vertical;min-height:110px}
+.plus{background:var(--acc);color:#fff;border:0;width:56px;height:50px;display:grid;place-items:center;flex:none;border-radius:2px}
+.empty{text-align:center;font-weight:700;font-size:22px;margin:22vh 0}
+.note{color:var(--mut);font-size:13px;margin:6px 0}
+/* info */
+.foto{display:inline-block;width:96px;height:96px;border:1px solid #555;background:#1b1b1b;cursor:pointer;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto span{display:grid;place-items:center;height:100%;color:var(--mut);font-size:12px;text-align:center}
+.fl{display:grid;grid-template-columns:130px 1fr;align-items:end;gap:12px;margin:22px 0}
+.fl span{color:var(--mut);font-weight:700;font-size:15px}
+/* atributos */
+.penta{position:relative;width:min(100%,420px);aspect-ratio:1;margin:0 auto}
+.penta .ring{position:absolute;inset:0;width:100%;height:100%}
+.at{position:absolute;width:29%;aspect-ratio:1;transform:translate(-50%,-50%);border:5px solid #fff;border-radius:50%;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:0}
+.at b{font-size:clamp(30px,9vw,46px);font-weight:400;line-height:1.05}
+.at small{font-size:clamp(9px,2.4vw,12px);font-weight:700}
+.at i{font:500 clamp(22px,6.5vw,36px)/1 Oswald,sans-serif;font-style:normal}
+.at input{width:62%;font-size:clamp(24px,7vw,36px);text-align:center;background:none;border:0;border-bottom:2px solid var(--acc);color:#fff}
+.core{position:absolute;left:50%;top:50%;width:39%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#efefef;color:#111;display:grid;place-items:center;font:700 clamp(17px,5vw,28px) Oswald,sans-serif;letter-spacing:.02em}
+.stats{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-top:24px}
+.stats label{display:grid;justify-items:center;gap:2px}
+.stats .cap{margin:0;font-size:14px}
+.bar{position:relative;display:grid;grid-template-columns:48px 44px 1fr 44px 48px;align-items:center;border:1px solid #bbb;height:52px;background:var(--p2);overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--c);transition:width .2s}
+.bar>*:not(.fill){position:relative}
+.bar button{background:none;border:0;color:#fff;font-size:30px;height:100%;line-height:1}
+.bv{display:flex;justify-content:center;align-items:center;font-size:22px}
+.bv input{width:3.4ch;background:none;border:0;font-size:22px;text-align:center}
+.mid{text-align:center}
+.defrow{display:flex;align-items:center;gap:16px;margin-top:28px}
+.shield{position:relative;width:96px;height:110px;flex:none}
+.shield b{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;padding-bottom:10px}
+.defrow h3{margin:0;color:var(--mut);font-size:26px}
+.deff{display:flex;align-items:flex-start;gap:6px;color:var(--mut);font-size:14px;font-weight:700}
+.deff label{display:grid;justify-items:center}
+.deff input{width:64px;background:none;border:0;border-bottom:1px solid #ddd;text-align:center;font-size:20px;color:#fff}
+/* perícias */
+.pt{display:grid;grid-template-columns:34px minmax(0,1.6fr) minmax(0,1fr) 42px 50px 50px;align-items:center;column-gap:6px;font-size:clamp(14px,4vw,18px)}
+.pt>div{display:contents}
+.pt .h{color:var(--mut);font-weight:700;font-size:12px;text-transform:uppercase;padding:6px 0;text-align:center}
+.pt .h:nth-child(2){text-align:left}
+.pt button.icon{width:34px;height:40px}
+.pt .c{text-align:center;white-space:nowrap}
+.pt input{width:100%;background:none;border:0;border-bottom:1px solid #ddd;text-align:center;font-size:inherit;padding:4px 0}
+.pt .tr2,.pt .tr2 input{color:var(--ok);border-color:var(--ok)}
+.ptitle{text-align:center;font-weight:700;font-size:22px;margin:16px 0 6px}
+/* menus */
+#drawer{position:fixed;inset:0 auto 0 0;width:min(82vw,340px);background:#0a0a0a;z-index:50;transform:translateX(-102%);transition:transform .2s;padding:16px 20px;display:flex;flex-direction:column;border-left:6px solid var(--acc)}
+#drawer.open{transform:none}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:45}
+.logo{display:flex;align-items:center;gap:12px;margin:18px 0 22px}
+.logo b{font:700 26px/1 Oswald,sans-serif;letter-spacing:.06em}
+#drawer nav button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:3px solid #222;font-size:22px;padding:14px 0 10px}
+#drawer nav button.on{border-color:var(--acc)}
+#status{margin-top:auto;color:var(--mut);font-size:13px}
+#fab{position:fixed;right:18px;bottom:22px;width:64px;height:64px;border-radius:50%;background:#262626;border:0;color:#fff;z-index:35;display:grid;place-items:center;box-shadow:0 2px 10px #000a}
+#secmenu{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:30}
+#secmenu div{position:absolute;left:0;right:0;bottom:0;max-width:820px;margin:0 auto;padding:16px 16px 104px;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+#secmenu button{height:62px;background:var(--p);border:1px solid var(--acc);font-size:clamp(15px,4.4vw,19px);text-transform:uppercase}
+#secmenu button.on{background:#2d1a45}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-width:820px;margin:0 auto;max-height:76vh;background:#212121;border-radius:6px 6px 0 0;overflow:auto;padding:18px 16px 40px;overscroll-behavior:contain}
+.sh-h{display:flex;justify-content:space-between;align-items:center}
+.sh-h h2{margin:8px 0 14px;font-size:clamp(24px,7vw,34px)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--acc);border-radius:4px;overflow:hidden;width:min(100%,380px)}
+.seg button{background:none;color:#ccc;border:0;padding:10px 6px;font-size:clamp(15px,4.4vw,18px)}
+.seg .on{background:var(--acc);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:2px 20px;margin:14px 0}
+.tabs button{background:none;border:0;color:#aaa;font-size:clamp(16px,4.6vw,19px);padding:8px 12px 4px;border-bottom:3px solid transparent}
+.tabs .on{color:#fff;border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 14px}
+.chips button{background:#111;border:0;border-radius:8px;padding:9px 14px;font-size:15px}
+.chips .on{color:var(--acc)}
+.clist .acc{background:#191919}
+.sheet .search{background:#141414}
+#dlg{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.65);z-index:60;padding:16px}
+.dbox{background:#212121;border:1px solid var(--acc);padding:20px;width:min(100%,420px);border-radius:6px;display:grid;gap:14px}
+.dbox h3{margin:0;font-size:20px}
+.dbox .big{font-size:60px;font-weight:700;text-align:center;line-height:1}
+.dbox .det{color:#ccc;text-align:center;overflow-wrap:anywhere}
+.dbox .crit{color:#ffd54f;text-align:center;font-weight:700}
+.dbox .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#fff;color:#111;padding:12px 22px;border-radius:30px;z-index:70;font-size:17px;max-width:90vw;text-align:center}
+table.pat{width:100%;border-collapse:collapse}
+table.pat td,table.pat th{border-bottom:1px solid #333;padding:10px 6px;text-align:left}
+table.pat th{color:var(--mut);font-size:13px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<button id="burger" data-act="drawer" aria-label="Menu"></button>
+<div id="scrim" hidden data-act="drawer"></div>
+<aside id="drawer" aria-label="Navegação">
+  <button class="icon" data-act="drawer" aria-label="Fechar" id="dclose"></button>
+  <div class="logo"><span id="sigil"></span><b>FICHA PARANORMAL</b></div>
+  <nav>
+    <button data-act="nav" data-v="list">Agentes</button>
+    <button data-act="nav" data-v="camp">Campanhas</button>
+    <button data-act="nav" data-v="amea">Ameaças</button>
+    <button data-act="nav" data-v="hb">Homebrew</button>
+    <button data-act="nav" data-v="pat">Patente</button>
+  </nav>
+  <p id="status">Carregando…</p>
+</aside>
+<main id="app"><p class="note">Carregando…</p></main>
+<button id="fab" hidden data-act="secmenu" aria-label="Seções da ficha"></button>
+<div id="secmenu" hidden data-act="secmenu"><div id="secbtns"></div></div>
+<div id="ov" hidden><div class="sheet" id="sh"></div></div>
+<div id="dlg" hidden><div class="dbox" id="dbox"></div></div>
+<div id="toast" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const I={
+ burger:'<svg width="30" height="24" viewBox="0 0 30 24" fill="#fff"><rect y="2" width="30" height="3"/><rect y="10.5" width="30" height="3"/><rect y="19" width="30" height="3"/></svg>',
+ x:'<svg width="26" height="26" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4"><path d="M4 4l16 16M20 4 4 20"/></svg>',
+ grid:'<svg width="30" height="30" viewBox="0 0 30 30" fill="#fff"><rect x="1" y="1" width="7" height="7"/><rect x="11.5" y="1" width="7" height="7"/><rect x="22" y="1" width="7" height="7"/><rect x="1" y="11.5" width="7" height="7"/><rect x="11.5" y="11.5" width="7" height="7"/><rect x="22" y="11.5" width="7" height="7"/><rect x="1" y="22" width="7" height="7"/><rect x="11.5" y="22" width="7" height="7"/><rect x="22" y="22" width="7" height="7"/></svg>',
+ d20:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 7.5 7.3 15.2h9.4zM12 2v5.5M3 7l4.3 8.2M21 7l-4.3 8.2M7.3 15.2 12 22l4.7-6.8M3 17l4.3-1.8M21 17l-4.3-1.8M3 7l9 .5 9-.5"/></svg>',
+ gear:'<svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1)"/></svg>',
+ chev:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 8.5l7 7 7-7"/></svg>',
+ search:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14.5 14.5 21 21"/></svg>',
+ pen:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg>',
+ share:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/></svg>',
+ plus:'<svg width="26" height="26" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.6"><path d="M12 3v18M3 12h18"/></svg>',
+ sigil:'<svg width="56" height="44" viewBox="0 0 56 44" fill="none" stroke="#a046ff" stroke-width="2.4" stroke-linecap="round"><circle cx="28" cy="22" r="18"/><path d="M28 4v36M12 31 44 13M12 13l32 18"/><circle cx="28" cy="22" r="6" fill="#a046ff"/></svg>',
+ shield:'<svg width="96" height="110" viewBox="0 0 96 110" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"><path d="M48 5 89 19v28c0 28-18 48-41 58C25 95 7 75 7 47V19z"/></svg>'
+};
+const ATTR=['AGI','FOR','INT','PRE','VIG'];
+const ATN={AGI:'AGILIDADE',FOR:'FORÇA',INT:'INTELECTO',PRE:'PRESENÇA',VIG:'VIGOR'};
+const APOS={AGI:[50,19],INT:[82,39],VIG:[68,80],PRE:[32,80],FOR:[18,39]};
+const PER='Acrobacia AGI +|Adestramento PRE *|Artes PRE *|Atletismo FOR|Atualidades INT|Ciências INT *|Crime AGI *+|Diplomacia PRE|Enganação PRE|Fortitude VIG|Furtividade AGI +|Iniciativa AGI|Intimidação PRE|Intuição PRE|Investigação INT|Luta FOR|Medicina INT|Ocultismo INT *|Percepção PRE|Pilotagem AGI *|Pontaria AGI|Profissão INT *|Reflexos AGI|Religião PRE *|Sobrevivência INT|Tática INT *|Tecnologia INT *|Vontade PRE'.split('|').map(s=>s.split(' '));
+const PERA=Object.fromEntries(PER.map(p=>[p[0],p[1]]));
+const PAT=[['Mundano',0,[1,0,0,0],'Baixo'],['Recruta',0,[2,0,0,0],'Baixo'],['Operador',20,[3,1,0,0],'Médio'],['Agente especial',50,[3,2,1,0],'Médio'],['Oficial de operações',100,[3,3,2,1],'Alto'],['Agente de elite',200,[3,3,3,2],'Ilimitado']];
+const CRED=['Baixo','Médio','Alto','Ilimitado'];
+const ROM=['0','I','II','III','IV'];
+const ELEM=['Conhecimento','Energia','Morte','Sangue','Medo','Varia'];
+const CUSTO=[0,1,3,6,10];
+const TIPOS=[['arma','Arma'],['municao','Munição'],['protecao','Proteção'],['geral','Geral'],['amald','Item Amald.']];
+const SECS=[['info','Informações'],['desc','Descrição'],['attr','Atributos'],['per','Perícias'],['comb','Combate'],['inv','Inventário'],['hab','Habilidades'],['rit','Rituais']];
+const ORIG='Acadêmico:Saber é Poder|Agente de Saúde:Técnica Medicinal|Amnésico:Vislumbres do Passado|Artista:Magnum Opus|Atleta:110%|Chef:Ingrediente Secreto|Criminoso:O Crime Compensa|Cultista Arrependido:Traços do Outro Lado|Desgarrado:Calejado|Engenheiro:Ferramenta Favorita|Executivo:Processo Otimizado|Investigador:Faro para Pistas|Lenhador:Desce a Lenha!|Lutador:Mão Pesada|Magnata:Patrocinador da Ordem|Mercenário:Posição de Combate|Militar:Para Bellum|Operário:Ferramenta de Trabalho|Policial:Patrulha|Religioso:Acalentar|Servidor Público:Espírito Cívico|Teórico da Conspiração:Eu Já Sabia|T.I.:Motor de Busca|Trabalhador Rural:Desbravador|Trambiqueiro:Impostor|Universitário:Dedicação|Vítima:Cicatrizes Psicológicas'.split('|').map(s=>s.split(':'));
+const L=s=>s.split('|');
+const HAB={
+ Combatente:[['Poderes de Combatente',L('Ataque Especial|Armamento Pesado|Artista Marcial|Ataque de Oportunidade|Combate Defensivo|Golpe Demolidor|Golpe Pesado|Incansável|Presteza Atlética|Reflexos Defensivos|Saque Rápido|Segurar o Gatilho|Sentido Tático|Tanque de Guerra|Tiro Certeiro|Tiro de Cobertura')],['Aniquilador',L('A Favorita|Técnica Secreta|Técnica Sublime|Máquina de Matar')],['Comandante de Campo',L('Inspirar Confiança|Estrategista|Brecha na Guarda|Oficial Comandante')],['Guerreiro',L('Técnica Letal|Revidar|Força Opressora|Potência Máxima')],['Operações Especiais',L('Iniciativa Aprimorada|Ataque Extra|Surto de Adrenalina|Sempre Alerta')],['Tropa de Choque',L('Casca Grossa|Cai Dentro|Duro de Matar|Inquebrável')]],
+ Especialista:[['Poderes de Especialista',L('Eclético|Perito|Balística Avançada|Conhecimento Aplicado|Hacker|Mãos Rápidas|Mochila de Utilidades|Movimento Tático|Na Trilha Certa|Nerd|Ninja Urbano|Pensamento Ágil|Perito em Explosivos|Primeira Impressão')],['Atirador de Elite',L('Mira de Elite|Disparo Letal|Disparo Impactante|Atirador Perfeito')],['Infiltrador',L('Ataque Furtivo|Gatuno|Assassinar|Sombra Fugaz')],['Médico de Campo',L('Paramédico|Equipe de Trauma|Resgate|Reanimação')],['Negociador',L('Eloquência|Discurso Motivador|Eu Conheço um Cara|Truque de Mestre')],['Técnico',L('Inventário Otimizado|Remendão|Improvisar|Preparado para Tudo')]],
+ Ocultista:[['Poderes de Ocultista',L('Escolhido pelo Outro Lado|Camuflar Ocultismo|Criar Selo|Envolto em Mistério|Especialista em Elemento|Ferramentas Paranormais|Fluxo de Poder|Guiado pelo Paranormal|Identificação Paranormal|Improvisar Componentes|Intuição Paranormal|Mestre em Elemento|Ritual Potente|Ritual Predileto|Tatuagem Ritualística')],['Conduíte',L('Ampliar Ritual|Acelerar Ritual|Anular Ritual|Canalizar o Medo')],['Flagelador',L('Poder do Flagelo|Abraçar a Dor|Absorver Agonia|Medo Tangível')],['Graduado',L('Saber Ampliado|Grimório Ritualístico|Rituais Eficientes|Conhecendo o Medo')],['Intuitivo',L('Mente Sã|Presença Poderosa|Inabalável|Presença do Medo')],['Lâmina Paranormal',L('Lâmina Maldita|Gladiador Paranormal|Conjuração Marcial|Lâmina do Medo')]],
+ Origens:[['Poderes de Origem',ORIG.map(o=>o[1]+'§'+o[0])]],
+ 'Poderes Paranormais':[['Gerais',L('Aprender Ritual|Resistir a Elemento')],['Conhecimento',L('Expansão de Conhecimento|Percepção Paranormal|Precognição|Sensitivo|Visão do Oculto')],['Energia',L('Afortunado|Campo Protetor|Causalidade Fortuita|Golpe de Sorte|Manipular Entropia')],['Morte',L('Encarar a Morte|Escapar da Morte|Potencial Aprimorado|Potencial Reaproveitado|Surto Temporal')],['Sangue',L('Anatomia Insana|Arma de Sangue|Sangue de Ferro|Sangue Fervente|Sangue Vivo')]]
+};
+const RIT=L('Compreensão Paranormal:0:1|Enfeitiçar:0:1|Ouvir os Sussurros:0:1|Perturbação:0:1|Tecer Ilusão:0:1|Terceiro Olho:0:1|Alterar Memória:0:3|Amaldiçoar Tecnologia:1:1|Coincidência Forçada:1:1|Eletrocussão:1:1|Embaralhar:1:1|Luz:1:1|Polarização Caótica:1:1|Contenção Fantasmagórica:1:2|Dissonância Acústica:1:2|Sopro do Caos:1:2|Alterar Destino:1:4|Decadência:2:1|Definhar:2:1|Espirais da Perdição:2:1|Nuvem de Cinzas:2:1|Arma Atroz:3:1|Armadura de Sangue:3:1|Corpo Adaptado:3:1|Descarnar:3:1|Distorcer Aparência:3:1|Fortalecimento Sensorial:3:1|Ódio Incontrolável:3:1|Flagelo de Sangue:3:2|Hemofagia:3:2|Cinerária:4:1|Amaldiçoar Arma:5:1').map(s=>{const[n,e,c]=s.split(':');return{nome:n,elem:ELEM[+e],circ:+c,desc:''}});
+const W=(n,c,e,dano,crit,t)=>({nome:n,tipo:'arma',cat:c,esp:e,dano,crit,teste:t,desc:''});
+const G=(n,t,c,e,desc='')=>({nome:n,tipo:t,cat:c,esp:e,desc});
+const ITEM={
+ Armas:[W('Faca',0,1,'1d4','19/x2','Luta'),W('Martelo',0,1,'1d6','x2','Luta'),W('Punhal',0,1,'1d4','x3','Luta'),W('Bastão',0,1,'1d6','x2','Luta'),W('Machete',0,1,'1d6','19/x2','Luta'),W('Lança',0,1,'1d6','x2','Luta'),W('Cajado',0,2,'1d6','x2','Luta'),W('Machadinha',0,1,'1d6','x3','Luta'),W('Nunchaku',0,1,'1d8','x2','Luta'),W('Corrente',0,1,'1d8','x2','Luta'),W('Espada',1,1,'1d8','19/x2','Luta'),W('Florete',1,1,'1d6','18/x2','Luta'),W('Machado',1,1,'1d8','x3','Luta'),W('Maça',1,1,'2d4','x2','Luta'),W('Acha',1,2,'1d12','x3','Luta'),W('Gadanho',1,2,'2d4','x4','Luta'),W('Katana',1,2,'1d10','19/x2','Luta'),W('Marreta',1,2,'3d4','x2','Luta'),W('Montante',1,2,'2d6','19/x2','Luta'),W('Motosserra',1,2,'3d6','x2','Luta'),W('Arco',0,2,'1d6','x3','Pontaria'),W('Besta',0,2,'1d8','19/x2','Pontaria'),W('Pistola',1,1,'1d12','18/x2','Pontaria'),W('Revólver',1,1,'2d6','19/x3','Pontaria'),W('Fuzil de caça',1,2,'2d8','19/x3','Pontaria'),W('Submetralhadora',1,1,'2d6','19/x3','Pontaria'),W('Espingarda',1,2,'4d6','x3','Pontaria'),W('Fuzil de assalto',2,2,'2d10','19/x3','Pontaria'),W('Fuzil de precisão',3,2,'2d10','19/x3','Pontaria'),W('Bazuca',3,2,'10d8','x2','Pontaria')],
+ 'Munições':[G('Balas curtas','municao',0,1),G('Balas longas','municao',1,1),G('Cartuchos','municao',1,1),G('Flechas','municao',0,1),G('Combustível','municao',1,1),G('Foguete','municao',1,1)],
+ 'Proteções':[G('Proteção leve','protecao',1,2,'Defesa +5'),G('Proteção pesada','protecao',2,5,'Defesa +10'),G('Escudo','protecao',1,2,'Defesa +2')],
+ Geral:[G('Kit de perícia','geral',0,1),G('Utensílio','geral',1,1),G('Vestimenta','geral',1,1),G('Algemas','geral',0,1),G('Binóculos','geral',0,1),G('Corda','geral',0,1),G('Lanterna tática','geral',1,1),G('Pé de cabra','geral',0,1),G('Mochila militar','geral',1,0),G('Equipamento de sobrevivência','geral',0,2)],
+ 'Itens Amaldiçoados':[]
+};
+
+/* ---------- estado ---------- */
+const MISC0=()=>({camp:{k:'camp',list:[]},amea:{k:'amea',list:[]},hb:{k:'hb',hab:[],rit:[],item:[]}});
+let S={agents:{},misc:MISC0()};
+let V={view:'list',cur:null,sec:'info',f:{},hbTab:'hab'};
+let editAttr=false;const open=new Set();
+let db=null,base=null;
+const A=()=>S.agents[V.cur];
+
+function newAgent(){return{id:uid(),nome:'Novo agente',jogador:'',origem:'',classe:'',foto:'',criado:Date.now(),regra:'op',attr:{AGI:1,FOR:1,INT:1,PRE:1,VIG:1},nex:'5%',peTurno:1,desloc:'9m / 6q',vida:{a:20,m:20},san:{a:12,m:12},pe:{a:2,m:2},det:{a:5,m:5},def:{eq:0,out:0},per:{},ataques:[],itens:[],pp:0,patente:'Recruta',lim:[2,0,0,0],credito:'Baixo',habs:[],rits:[],dt:12,desc:{anot:'',apar:'',pers:'',hist:'',obj:''}}}
+function fix(a){const d=newAgent(),o={...d,...a};for(const k of['attr','vida','san','pe','det','def','desc'])o[k]={...d[k],...(a[k]&&typeof a[k]==='object'?a[k]:{})};for(const k of['ataques','itens','habs','rits','lim'])if(!Array.isArray(o[k]))o[k]=d[k];for(const k of['ataques','itens','habs','rits'])o[k]=o[k].filter(x=>x&&typeof x==='object').map(x=>({...x,id:x.id||uid()}));if(!o.per||typeof o.per!=='object')o.per={};if(typeof o.foto!=='string'||!o.foto.startsWith('data:image/'))o.foto='';o.id=String(o.id||uid());return o}
+function fixMisc(m){const d=MISC0();for(const k in d){const v=m?.[k];if(v&&typeof v==='object'){d[k]={...d[k],...v};for(const kk in d[k])if(kk!=='k'&&!Array.isArray(d[k][kk]))d[k][kk]=[]}}return d}
+
+/* ---------- armazenamento ---------- */
+const LS='fichaParanormal.v1';
+function lsLoad(){try{return JSON.parse(localStorage.getItem(LS))}catch{return null}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch{}}
+const chains={},timers={};
+function save(key){lsSave();clearTimeout(timers[key]);timers[key]=setTimeout(()=>flush(key),700)}
+function flush(key){if(!db)return;const[col,id]=key.split('/');const data=col==='agents'?S.agents[id]:S.misc[id];const ref=db.doc(base+'/'+col+'/'+id);
+ chains[key]=(chains[key]||Promise.resolve()).then(()=>data?ref.set(clone(data)):ref.delete()).catch(()=>toast('Não foi possível salvar na nuvem; ficou salvo neste aparelho.'))}
+function status(t){$('#status').textContent=t}
+async function connect(){
+ const c=window.claude;if(!c?.use){status('Salvo neste aparelho.');return}
+ try{
+  const[d,u]=await Promise.all([c.use('db'),c.use('user')]);
+  if(!d||!u){status('Salvo neste aparelho.');return}
+  const id=await u.id();if(!id){status('Salvo neste aparelho.');return}
+  base='data/users/'+id;
+  let tm;const to=new Promise((_,r)=>tm=setTimeout(()=>r(new Error('tempo')),10000));
+  const[a,m]=await Promise.race([Promise.all([d.collection(base+'/agents').get(),d.collection(base+'/misc').get()]),to]);clearTimeout(tm);
+  const agents={};for(const x of a.docs){const v=fix(clone(x.data()));agents[v.id]=v}
+  const mm={};for(const x of m.docs){const v=clone(x.data());mm[v.k||x.id]=v}
+  db=d;
+  const empty=!a.docs.length&&!m.docs.length;
+  if(empty&&!a.metadata?.fromCache&&Object.keys(S.agents).length){for(const k in S.agents)flush('agents/'+k);for(const k in S.misc)flush('misc/'+k)}
+  else if(!empty){S.agents=agents;S.misc=fixMisc(mm);lsSave();if(!document.activeElement?.matches('input,textarea,select'))render()}
+  status('Salvo na sua conta (acessível em qualquer aparelho).');
+ }catch{status('Sem conexão com a conta: salvo neste aparelho.')}
+}
+
+/* ---------- utilidades ---------- */
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+function setP(o,p,v){const ks=p.split('.'),last=ks.pop();let a=o;for(const k of ks){if(a[k]==null||typeof a[k]!=='object')a[k]={};a=a[k]}a[last]=v}
+const pr=(a,n)=>a.per?.[n]||{};
+const bonus=(a,n)=>(+pr(a,n).t||0)+(+pr(a,n).o||0);
+const defesa=a=>10+(+a.attr.AGI||0)+(+a.def.eq||0)+(+a.def.out||0);
+const cargaMax=a=>(+a.attr.FOR||0)>0?5*a.attr.FOR:2;
+const carga=a=>a.itens.reduce((s,i)=>s+(+i.esp||0),0);
+const noInv=a=>[1,2,3,4].map(c=>a.itens.filter(i=>+i.cat===c).length);
+const fdate=t=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit'});
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
+function dialog(html,btns){const b=$('#dbox');b.innerHTML=html+`<div class="row">${btns.map((x,i)=>`<button class="btn ${x[2]||''}" data-b="${i}">${esc(x[0])}</button>`).join('')}</div>`;$('#dlg').hidden=false;b.onclick=e=>{const k=e.target.closest('[data-b]');if(!k)return;const f=btns[+k.dataset.b][1];if(f&&f(b)===false)return;$('#dlg').hidden=true}}
+$('#dlg').onclick=e=>{if(e.target.id==='dlg')$('#dlg').hidden=true};
+const confirmDo=(msg,fn)=>dialog(`<h3>${esc(msg)}</h3>`,[['Cancelar',null,'ghost'],['Confirmar',fn,'red']]);
+
+/* ---------- dados ---------- */
+const d=n=>1+Math.floor(Math.random()*n);
+function rollExpr(expr,mul=1){const s=String(expr).replace(/\s+/g,'').toLowerCase();if(!s||!/^[+-]?(\d*d\d+|\d+)([+-](\d*d\d+|\d+))*$/.test(s))return null;let total=0;const parts=[];
+ s.replace(/([+-]?)(\d*)d(\d+)|([+-]?)(\d+)/g,(m,sg,n,f,sg2,k)=>{if(f){const c=Math.min((+(n||1))*mul,200),fa=Math.min(+f,1000)||1,r=[];for(let i=0;i<c;i++)r.push(d(fa));const t=r.reduce((x,y)=>x+y,0);total+=sg==='-'?-t:t;parts.push(`${sg||''}${c}d${fa} [${r.join(', ')}]`)}else{total+=sg2==='-'?-k:+k;parts.push(`${sg2||'+'} ${k}`)}return m});
+ return{total,txt:parts.join(' ')}}
+function test(n,b){n=+n||0;const c=n>0?Math.min(n,20):2;const r=Array.from({length:c},()=>d(20));const pick=n>0?Math.max(...r):Math.min(...r);return{pick,tot:pick+b,txt:`${c}d20 [${r.join(', ')}] → ${n>0?'maior':'menor'} ${pick}${b?(b>0?' + ':' − ')+Math.abs(b):''}`}}
+function showRoll(title,rows){dialog(`<h3>${esc(title)}</h3>`+rows.map(r=>`${r.label?`<p class="note" style="text-align:center;margin:0">${esc(r.label)}</p>`:''}<div class="big">${esc(r.big)}</div><div class="det">${esc(r.det)}</div>${r.crit?`<div class="crit">${esc(r.crit)}</div>`:''}`).join(''),[['OK']])}
+function rollTest(attr,b,title){const t=test(attr,b);showRoll(title,[{big:t.tot,det:t.txt,crit:t.pick===20?'20 natural!':''}])}
+
+/* ---------- catálogo ---------- */
+function catEntries(kind,st){
+ if(st.mine)return S.misc.hb[kind].map(x=>({...x}));
+ if(kind==='hab'){const g=Object.values(HAB)[st.tab][st.chip];return g?g[1].map(s=>{const[n,o]=s.split('§');return{nome:n,desc:'',sub:o?'Origem: '+o:g[0]}}):[]}
+ if(kind==='rit')return RIT.filter(r=>(!st.tab||r.elem===ELEM[st.tab-1])&&(!st.chip||r.circ===st.chip));
+ return ITEM[Object.keys(ITEM)[st.tab]]||[];
+}
+function catSub(kind,x){if(kind==='hab')return x.sub?`<small>${esc(x.sub)}</small>`:'';if(kind==='rit')return`<small><span><em>Elemento:</em> ${esc(x.elem)}</span><span><em>Círculo:</em> ${esc(x.circ)}º</span></small>`;return x.tipo==='arma'?`<small><span><em>Dano:</em> ${esc(x.dano)}</span><span><em>Crítico:</em> ${esc(x.crit)}</span></small>`:`<small><span><em>Categoria:</em> ${ROM[+x.cat||0]}</span><span><em>Espaços:</em> ${esc(x.esp)}</span></small>`}
+function openCatalog(kind){
+ const lab={hab:'Habilidades',rit:'Rituais',item:'Itens'}[kind];
+ const st={mine:false,tab:0,chip:0,q:''},opn=new Set();let list=[];
+ const sh=$('#sh');
+ const tabs=()=>kind==='hab'?Object.keys(HAB):kind==='rit'?['Todos',...ELEM]:Object.keys(ITEM);
+ const chips=()=>kind==='hab'?Object.values(HAB)[st.tab].map(g=>g[0]):kind==='rit'?['Todos','1º Círculo','2º Círculo','3º Círculo','4º Círculo']:[];
+ const drawList=()=>{list=catEntries(kind,st).filter(x=>!st.q||norm(x.nome).includes(norm(st.q)));
+  $('#clist').innerHTML=list.length?list.map((x,i)=>`<div class="acc"><div class="acc-h"><button class="chev ${opn.has(i)?'up':''}" data-c="tog" data-i="${i}" aria-label="Detalhes">${I.chev}</button><div class="t"><b>${esc(x.nome)}</b>${catSub(kind,x)}</div><button class="plus" data-c="add" data-i="${i}" aria-label="Adicionar">${I.plus}</button></div>${opn.has(i)?`<div class="acc-b"><p class="full note">${esc(x.desc||'Sem descrição no catálogo. Depois de adicionar, abra o item na ficha e escreva o texto do livro ou o seu.')}</p></div>`:''}</div>`).join(''):`<p class="note">${st.mine?`Nada criado ainda. Crie em Homebrew.`:'Nenhum resultado.'}</p>`};
+ const draw=()=>{sh.innerHTML=`<div class="sh-h"><h2>Adicionar ${lab}</h2><button class="icon" data-c="close" aria-label="Fechar">${I.x}</button></div>
+  <div class="seg"><button class="${st.mine?'':'on'}" data-c="mine" data-v="0">${lab}</button><button class="${st.mine?'on':''}" data-c="mine" data-v="1">Meus ${kind==='hab'?'Poderes':lab}</button></div>
+  ${st.mine?'':`<div class="tabs">${tabs().map((t,i)=>`<button class="${i===st.tab?'on':''}" data-c="tab" data-i="${i}">${esc(t)}</button>`).join('')}</div>
+  ${chips().length?`<div class="chips">${chips().map((t,i)=>`<button class="${i===st.chip?'on':''}" data-c="chip" data-i="${i}">${esc(t)}</button>`).join('')}</div>`:''}`}
+  <div class="search">${I.search}<input id="cq" placeholder="Buscar" value="${esc(st.q)}" aria-label="Buscar"></div>
+  ${st.mine?'':'<p class="note">Catálogo inicial com nomes e números básicos: confira no livro. Tudo pode ser editado depois.</p>'}
+  <div class="clist" id="clist"></div>`;drawList();$('#cq').oninput=e=>{st.q=e.target.value;opn.clear();drawList()}};
+ sh.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c,i=+b.dataset.i;
+  if(c==='close'){closeSheet();return}
+  if(c==='mine'){st.mine=b.dataset.v==='1';st.tab=st.chip=0;opn.clear();draw()}
+  if(c==='tab'){st.tab=i;st.chip=0;opn.clear();draw()}
+  if(c==='chip'){st.chip=i;opn.clear();draw()}
+  if(c==='tog'){opn.has(i)?opn.delete(i):opn.add(i);drawList()}
+  if(c==='add'){addFromCat(kind,list[i]);toast(`${list[i].nome} adicionado`)}};
+ draw();$('#ov').hidden=false;sh.scrollTop=0;
+}
+function closeSheet(){$('#ov').hidden=true;render(false)}
+$('#ov').onclick=e=>{if(e.target.id==='ov')closeSheet()};
+function addFromCat(kind,x){const a=A();
+ if(kind==='hab')a.habs.push({id:uid(),nome:x.nome,desc:x.desc||''});
+ else if(kind==='rit')a.rits.push({id:uid(),nome:x.nome,elem:x.elem||'Conhecimento',circ:+x.circ||1,desc:x.desc||''});
+ else{a.itens.push({id:uid(),nome:x.nome,tipo:x.tipo||'geral',cat:+x.cat||0,esp:+x.esp||0,dano:x.dano||'',crit:x.crit||'',desc:x.desc||''});
+  if(x.tipo==='arma')a.ataques.push({id:uid(),nome:x.nome,teste:x.teste||'Luta',bon:0,dano:x.dano||'1d6',crit:x.crit||'x2',alc:'',desc:''})}
+ save('agents/'+a.id)}
+
+/* ---------- listas sanfonadas ---------- */
+const fld=(label,inner,cls='')=>`<label class="fld ${cls}"><span>${label}</span>${inner}</label>`;
+const inp=(p,v,t='text',x='')=>`<input type="${t}" data-k="${p}" value="${esc(v)}" ${t==='number'?'inputmode="numeric"':''} ${x}>`;
+const sel=(p,v,opts,x='')=>`<select data-k="${p}" ${x}>${opts.map(o=>{const[val,lab]=Array.isArray(o)?o:[o,o];return`<option value="${esc(val)}" ${String(val)===String(v)?'selected':''}>${esc(lab)}</option>`}).join('')}</select>`;
+const ta=(p,v,ph='')=>`<textarea data-k="${p}" placeholder="${esc(ph)}">${esc(v)}</textarea>`;
+const SUB={
+ ataques:(x,p)=>`<small><span><em>Dano:</em> <span data-show="${p}.dano">${esc(x.dano)}</span></span><span><em>Crítico:</em> <span data-show="${p}.crit">${esc(x.crit)}</span></span></small>`,
+ itens:x=>`<small><span><em>Categoria:</em> ${ROM[+x.cat||0]}</span><span><em>Espaços:</em> <span data-show-esp>${esc(x.esp)}</span></span></small>`,
+ rits:x=>`<small><span><em>${esc(x.elem)}</em></span><span>${esc(x.circ)}º círculo · ${CUSTO[+x.circ]||'?'} PE</span></small>`,
+ habs:()=>'',list:()=>''
+};
+const BODY={
+ ataques:(x,p)=>fld('Nome',inp(p+'.nome',x.nome))+fld('Teste',sel(p+'.teste',x.teste,PER.map(q=>q[0])))+fld('Bônus extra',inp(p+'.bon',x.bon,'number'))+fld('Dano',inp(p+'.dano',x.dano))+fld('Crítico (margem/mult.)',inp(p+'.crit',x.crit))+fld('Alcance',inp(p+'.alc',x.alc||''))+fld('Notas',ta(p+'.desc',x.desc||''),'full'),
+ itens:(x,p)=>fld('Nome',inp(p+'.nome',x.nome))+fld('Tipo',sel(p+'.tipo',x.tipo,TIPOS,'data-rr'))+fld('Categoria',sel(p+'.cat',x.cat,ROM.map((r,i)=>[i,r]),'data-num data-rr'))+fld('Espaços',inp(p+'.esp',x.esp,'number'))+(x.tipo==='arma'?fld('Dano',inp(p+'.dano',x.dano||''))+fld('Crítico',inp(p+'.crit',x.crit||'')):'')+fld('Descrição',ta(p+'.desc',x.desc||''),'full'),
+ habs:(x,p)=>fld('Nome',inp(p+'.nome',x.nome),'full')+fld('Descrição',ta(p+'.desc',x.desc||'','Efeito, custo, pré-requisitos…'),'full'),
+ rits:(x,p)=>fld('Nome',inp(p+'.nome',x.nome))+fld('Elemento',sel(p+'.elem',x.elem,ELEM,'data-rr'))+fld('Círculo',sel(p+'.circ',x.circ,[1,2,3,4],'data-num data-rr'))+fld('Descrição',ta(p+'.desc',x.desc||'','Execução, alcance, alvo, duração, efeito…'),'full'),
+ list:(x,p)=>fld('Nome',inp(p+'.nome',x.nome),'full')+fld('Notas',ta(p+'.desc',x.desc||''),'full')
+};
+BODY.hab=BODY.habs;BODY.rit=BODY.rits;BODY.item=BODY.itens;SUB.hab=SUB.habs;SUB.rit=SUB.rits;SUB.item=SUB.itens;
+const EMPTY={ataques:'Você ainda não possui ataques',itens:'Inventário vazio',habs:'Você ainda não possui habilidades',rits:'Você ainda não possui rituais',list:'Nada por aqui ainda',hab:'Nenhuma habilidade criada',rit:'Nenhum ritual criado',item:'Nenhum item criado'};
+function accList(o,key,filter){const arr=o[key]||[];if(!arr.length)return`<p class="empty">${EMPTY[key]}</p>`;
+ return arr.map((x,i)=>[x,i]).filter(([x])=>!filter||norm(x.nome).includes(norm(filter))).map(([x,i])=>{const p=`${key}.${i}`,op=open.has(x.id);
+  return`<div class="acc"><div class="acc-h"><button class="chev ${op?'up':''}" data-act="tog" data-id="${esc(x.id)}" aria-label="Detalhes">${I.chev}</button><div class="t"><b data-show="${p}.nome">${esc(x.nome||'Sem nome')}</b>${SUB[key](x,p)}</div>${key==='ataques'?`<button class="icon" data-act="ratk" data-i="${i}" aria-label="Rolar ataque">${I.d20}</button>`:''}</div>${op?`<div class="acc-b">${BODY[key](x,p)}<div class="full tr" style="margin:0"><button class="btn sm red" data-act="del" data-key="${key}" data-i="${i}">Excluir</button></div></div>`:''}</div>`}).join('')}
+
+/* ---------- telas ---------- */
+const SEC={
+ info:a=>`<div class="tr"><button class="btn ghost sm" data-act="regra" style="color:#fff">Personalização</button><button class="icon" data-act="export" aria-label="Exportar">${I.share}</button><button class="icon" data-act="cfg" aria-label="Configurações">${I.gear}</button></div>
+  <label class="foto" title="Trocar foto">${a.foto?`<img src="${esc(a.foto)}" alt="">`:'<span>Toque para pôr foto</span>'}<input type="file" accept="image/*" data-file hidden></label>
+  ${[['nome','PERSONAGEM'],['jogador','JOGADOR'],['origem','ORIGEM'],['classe','CLASSE']].map(([k,l])=>`<label class="fl"><span>${l}</span><input class="line" data-k="${k}" value="${esc(a[k])}" ${k==='origem'?'list="dl-orig"':k==='classe'?'list="dl-cls"':''}></label>`).join('')}
+  <datalist id="dl-orig">${ORIG.map(o=>`<option value="${esc(o[0])}">`).join('')}</datalist><datalist id="dl-cls"><option value="Combatente"><option value="Especialista"><option value="Ocultista"><option value="Mundano"></datalist>`,
+ desc:a=>[['anot','Anotações','Anotações pessoais do agente...'],['apar','Aparência','Nome, gênero, idade, descrição física...'],['pers','Personalidade','Traços marcantes, opiniões, ideais...'],['hist','Histórico','Infância, relação com a família, contato com o Paranormal, eventos bons e ruins...'],['obj','Objetivo','Por que ele faz parte da Ordem? Por que luta contra o Outro Lado?']].map(([k,l,ph])=>`<label class="fld" style="margin-bottom:26px"><b style="font-size:18px">${l}</b><textarea class="ta" data-k="desc.${k}" placeholder="${esc(ph)}" style="min-height:150px">${esc(a.desc[k])}</textarea></label>`).join(''),
+ attr:a=>{const sah=a.regra==='sah';return`<div class="tr" style="margin:0"><button class="icon" data-act="editattr" aria-label="Editar atributos" style="${editAttr?'background:#2d1a45;border-radius:50%':''}">${I.pen}</button></div>
+  <div class="penta"><svg class="ring" viewBox="0 0 100 100" fill="none" stroke="#fff"><circle cx="50" cy="50" r="31" stroke-width="2.2"/><circle cx="50" cy="50" r="27" stroke-width=".8"/><circle cx="50" cy="50" r="45" stroke-width="1.6" stroke-dasharray="1.2 2.2 .6 1.8"/><path d="M50 19 82 39 68 80H32L18 39z" stroke-width="2.4"/><path d="M50 50v40" stroke-width="2"/></svg>
+  <div class="core">ATRIBUTOS</div>
+  ${ATTR.map(k=>`<${editAttr?'div':'button'} class="at" style="left:${APOS[k][0]}%;top:${APOS[k][1]}%" ${editAttr?'':`data-act="rattr" data-a="${k}" aria-label="Rolar ${ATN[k]}"`}>${editAttr?`<input type="number" inputmode="numeric" data-k="attr.${k}" value="${esc(a.attr[k])}" aria-label="${ATN[k]}">`:`<b>${esc(a.attr[k])}</b>`}<small>${ATN[k]}</small><i>${k}</i></${editAttr?'div':'button'}>`).join('')}</div>
+  <p class="note mid">${editAttr?'Digite os valores e toque no lápis para terminar.':'Toque num atributo para rolar o teste.'}</p>
+  <div class="stats"><label><span style="display:flex;gap:10px;align-items:center"><span class="cap" style="font-size:20px">NEX</span><input class="box" style="width:90px" data-k="nex" value="${esc(a.nex)}"></span></label><label><input class="box" type="number" inputmode="numeric" data-k="peTurno" value="${esc(a.peTurno)}"><span class="cap">${sah?'PD':'PE'} / TURNO</span></label><label><input class="box w" data-k="desloc" value="${esc(a.desloc)}"><span class="cap">DESLOCAMENTO</span></label></div>
+  ${bar('vida','VIDA','#661b1b')}${sah?bar('det','DETERMINAÇÃO','#00718a'):bar('san','SANIDADE','#1c3f8a')+bar('pe','PONTOS DE ESFORÇO','#8a4f10')}
+  <div class="defrow"><div class="shield">${I.shield}<b data-calc="def"></b></div><div><h3>DEFESA</h3><div class="deff"><span style="padding-top:6px">= 10 + AGI +</span><label><input type="number" inputmode="numeric" data-k="def.eq" value="${esc(a.def.eq)}">Equip.</label><span style="padding-top:6px">+</span><label><input type="number" inputmode="numeric" data-k="def.out" value="${esc(a.def.out)}">Outros</label></div></div></div>`},
+ per:a=>`<div class="ptitle">PERÍCIAS</div><div class="pt"><div><span class="h"></span><span class="h">Perícia</span><span class="h">Dados</span><span class="h">Bônus</span><span class="h">Treino</span><span class="h">Outros</span></div>
+  ${PER.map(([n,at,fl])=>`<div class="${(+pr(a,n).t||0)>0?'':''}" data-per="${n}"><button class="icon" data-act="rper" data-n="${n}" aria-label="Rolar ${n}">${I.d20}</button><span class="nm">${n}${fl||''}</span><span class="c">( ${at} )</span><span class="c">( <span data-calc="b:${n}"></span> )</span><input type="number" inputmode="numeric" step="5" data-k="per.${n}.t" value="${esc(pr(a,n).t||0)}" aria-label="Treino ${n}"><input type="number" inputmode="numeric" data-k="per.${n}.o" value="${esc(pr(a,n).o||0)}" aria-label="Outros ${n}"></div>`).join('')}</div>
+  <p class="note">* Somente treinada &nbsp; + Penalidade de carga &nbsp; · Treino: 5 treinado, 10 veterano, 15 expert. Toque no dado para rolar.</p>`,
+ comb:a=>`<input class="line" placeholder="Filtrar ataques" data-f="ataques" value="${esc(V.f.ataques||'')}">
+  <div style="display:flex;gap:12px;align-items:center;margin-top:22px"><input class="line" id="rd" placeholder="Rolar dados (ex.: 2d6+3)"><button class="icon" data-act="rd" aria-label="Rolar">${I.d20}</button></div>
+  <div class="tr" style="margin-top:28px"><button class="btn ghost" data-act="new" data-key="ataques">Novo Ataque</button></div><div id="lst">${accList(a,'ataques',V.f.ataques)}</div>`,
+ inv:a=>`<div class="tr"><button class="btn" data-act="cat" data-kind="item">Adicionar</button></div>
+  <input class="line" placeholder="Filtrar itens" data-f="itens" value="${esc(V.f.itens||'')}">
+  <span class="cap">Pontos de prestígio</span><input class="box" type="number" inputmode="numeric" data-k="pp" value="${esc(a.pp)}">
+  <span class="cap">Patente</span><select class="box w" data-k="patente">${PAT.map(p=>`<option ${p[0]===a.patente?'selected':''}>${p[0]}</option>`).join('')}</select>
+  <span class="cap">Limite de itens</span><div class="boxes">${[0,1,2,3].map(i=>`<input class="box" type="number" inputmode="numeric" data-k="lim.${i}" value="${esc(a.lim[i])}" aria-label="Limite categoria ${ROM[i+1]}">`).join('')}</div>
+  <span class="cap">No inventário</span><div class="boxes">${[0,1,2,3].map(i=>`<span class="box" data-calc="inv${i}"></span>`).join('')}</div>
+  <span class="cap">Limite de crédito</span><select class="box w" data-k="credito">${CRED.map(c=>`<option ${c===a.credito?'selected':''}>${c}</option>`).join('')}</select>
+  <span class="cap">Carga máx.</span><div class="boxes"><span class="box" data-calc="carga"></span><span class="box" data-calc="cmax"></span></div>
+  <div class="boxes" style="align-items:center;margin-top:24px"><span class="cap" style="margin:0">Novo</span>${TIPOS.map(t=>`<button class="btn ghost" data-act="newitem" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>
+  <div id="lst">${accList(a,'itens',V.f.itens)}</div>`,
+ hab:a=>`<div class="tr"><button class="btn" data-act="cat" data-kind="hab">Adicionar</button></div><input class="line" placeholder="Filtrar habilidades" data-f="habs" value="${esc(V.f.habs||'')}">
+  <div class="tr" style="margin-top:28px"><button class="btn ghost" data-act="new" data-key="habs">Nova Habilidade</button></div><div id="lst">${accList(a,'habs',V.f.habs)}</div>`,
+ rit:a=>`<div class="tr"><button class="btn" data-act="cat" data-kind="rit">Adicionar</button></div>
+  <div class="tr" style="margin:26px 0"><span class="cap" style="margin:0;font-size:18px">DT de rituais</span><input class="box" style="width:96px" type="number" inputmode="numeric" data-k="dt" value="${esc(a.dt)}"></div>
+  <div class="tr"><button class="btn ghost" data-act="new" data-key="rits">Novo Ritual</button></div><div id="lst">${accList(a,'rits',V.f.rits)}</div>`
+};
+function bar(k,label,c){const b=A()[k];return`<span class="cap mid" style="font-size:18px;margin-top:30px">${label}</span><div class="bar" data-bar="${k}" style="--c:${c}"><div class="fill"></div><button data-act="bar" data-d="-5" aria-label="Menos 5">«</button><button data-act="bar" data-d="-1" aria-label="Menos 1">‹</button><div class="bv"><input type="number" inputmode="numeric" data-k="${k}.a" value="${esc(b.a)}" aria-label="${label} atual"><span>/</span><input type="number" inputmode="numeric" data-k="${k}.m" value="${esc(b.m)}" aria-label="${label} máxima"></div><button data-act="bar" data-d="1" aria-label="Mais 1">›</button><button data-act="bar" data-d="5" aria-label="Mais 5">»</button></div>`}
+
+const VIEWS={
+ list:()=>{const ag=Object.values(S.agents).sort((x,y)=>y.criado-x.criado);return`<div class="tr"><button class="btn" data-act="novo">Novo Agente</button></div>
+  <div class="tr" style="justify-content:space-between"><h2 style="margin:0">Agentes: ${ag.length}</h2><button class="btn ghost sm" data-act="imp">Importar</button></div>
+  <div class="search">${I.search}<input data-f="agentes" placeholder="Buscar" value="${esc(V.f.agentes||'')}" aria-label="Buscar agentes"></div><div id="lst">${cards()}</div>`},
+ sheet:()=>SEC[V.sec](A()),
+ camp:()=>notes('camp','Campanhas','Nova Campanha'),
+ amea:()=>notes('amea','Ameaças','Nova Ameaça'),
+ hb:()=>{const t=V.hbTab,lab={hab:['Habilidades','Nova Habilidade'],rit:['Rituais','Novo Ritual'],item:['Itens','Novo Item']};return`<h2>Homebrew</h2><p class="note">O que você criar aqui aparece em “Meus…” na hora de adicionar à ficha.</p>
+  <div class="tabs">${Object.keys(lab).map(k=>`<button class="${k===t?'on':''}" data-act="hbtab" data-t="${k}">${lab[k][0]}</button>`).join('')}</div>
+  <div class="tr"><button class="btn ghost" data-act="newhb">${lab[t][1]}</button></div><div data-root="hb">${accList(S.misc.hb,t)}</div>`},
+ pat:()=>`<h2>Patente</h2><p class="note">Limite de itens por categoria (I, II, III, IV) e crédito de cada patente. Ao escolher a patente no inventário, os limites são preenchidos sozinhos.</p><div class="scroll"><table class="pat"><tr><th>Patente</th><th>PP</th><th>I</th><th>II</th><th>III</th><th>IV</th><th>Crédito</th></tr>${PAT.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td>${p[2].map(n=>`<td>${n}</td>`).join('')}<td>${p[3]}</td></tr>`).join('')}</table></div>`
+};
+function cards(){const q=norm(V.f.agentes);const ag=Object.values(S.agents).filter(a=>!q||norm(a.nome+' '+a.classe).includes(q)).sort((x,y)=>y.criado-x.criado);
+ if(!ag.length)return`<p class="note" style="margin-top:30px">${q?'Nenhum agente encontrado.':'Nenhum agente ainda. Toque em “Novo Agente”.'}</p>`;
+ return ag.map(a=>`<article class="card">${a.foto?`<img src="${esc(a.foto)}" alt="">`:''}<div class="cb"><button class="icon gear" data-act="gear" data-id="${esc(a.id)}" aria-label="Opções">${I.gear}</button><h3>${esc(a.nome||'Sem nome')}</h3><p>${esc(a.classe)}</p><small>Registrado em ${fdate(a.criado)}</small><button class="btn sm" data-act="open" data-id="${esc(a.id)}">Acessar Ficha</button></div></article>`).join('')}
+function notes(m,t,b){return`<div class="tr"><button class="btn" data-act="newnote" data-m="${m}">${b}</button></div><h2>${t}: ${S.misc[m].list.length}</h2><div data-root="${m}">${accList(S.misc[m],'list')}</div>`}
+
+function render(top=true){
+ if(V.view==='sheet'&&!A())V.view='list';
+ $('#app').innerHTML=VIEWS[V.view]();
+ $('#fab').hidden=V.view!=='sheet';
+ $$('#drawer nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===V.view||(V.view==='sheet'&&b.dataset.v==='list')));
+ calc();if(top)scrollTo(0,0);
+}
+function calc(){const a=A();
+ $$('[data-show]').forEach(el=>{const r=el.closest('[data-root]');const o=r?S.misc[r.dataset.root]:a;if(!o)return;const v=getP(o,el.dataset.show);el.textContent=v===''||v==null?(el.tagName==='B'?'Sem nome':''):v});
+ if(V.view!=='sheet'||!a)return;
+ $$('[data-calc]').forEach(el=>{const k=el.dataset.calc;let v='';if(k==='def')v=defesa(a);else if(k==='cmax')v=cargaMax(a);else if(k==='carga')v=carga(a);else if(k.startsWith('inv'))v=noInv(a)[+k[3]];else if(k.startsWith('b:'))v=bonus(a,k.slice(2));el.textContent=v});
+ $$('[data-per]').forEach(r=>{const on=(+pr(a,r.dataset.per).t||0)>0;r.querySelectorAll('span,input').forEach(x=>x.classList.toggle('tr2',on))});
+ $$('.bar').forEach(el=>{const b=a[el.dataset.bar];const p=Math.max(0,Math.min(100,+b.m?(+b.a/+b.m)*100:0));el.querySelector('.fill').style.width=p+'%';el.querySelectorAll('input').forEach(i=>{if(i!==document.activeElement)i.value=getP(a,i.dataset.k)})});
+}
+function ctx(t){const r=t.closest('[data-root]');return r?{o:S.misc[r.dataset.root],key:'misc/'+r.dataset.root}:{o:A(),key:'agents/'+V.cur}}
+
+/* ---------- eventos ---------- */
+const app=$('#app');
+app.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.f!=null){V.f[t.dataset.f]=t.value;const l=$('#lst');if(l){l.innerHTML=V.view==='list'?cards():accList(A(),t.dataset.f,t.value);calc()}return}
+ const k=t.dataset.k;if(!k)return;const{o,key}=ctx(t);if(!o)return;
+ let v=t.value;if(t.type==='number'||t.dataset.num!=null)v=v===''?0:+v;
+ setP(o,k,v);
+ if(k==='patente'){const p=PAT.find(p=>p[0]===v);if(p){o.lim=[...p[2]];o.credito=p[3];save(key);render(false);return}}
+ save(key);calc();
+});
+app.addEventListener('change',async e=>{const t=e.target;
+ if(t.dataset.rr!=null)render(false);
+ if(t.dataset.file!=null&&t.files?.[0]){try{A().foto=await readImg(t.files[0]);save('agents/'+V.cur);render(false)}catch{toast('Não consegui abrir essa imagem.')}}
+});
+function readImg(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,360/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.8))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rd')ACT.rd()});
+
+function toggleDrawer(f){const dr=$('#drawer'),o=f??!dr.classList.contains('open');dr.classList.toggle('open',o);$('#scrim').hidden=!o}
+function exportBox(obj){const j=JSON.stringify(obj);dialog(`<h3>Exportar</h3><p class="note">Copie o texto abaixo para guardar um backup ou levar a ficha para outro lugar (use “Importar” na lista de agentes).</p><textarea class="ta" readonly id="exj">${esc(j)}</textarea>`,[['Fechar',null,'ghost'],['Copiar',b=>{const t=b.querySelector('#exj');navigator.clipboard?.writeText(j).then(()=>toast('Copiado!'),()=>{t.select();toast('Selecionei o texto: copie manualmente.')});return false}]])}
+const ACT={
+ drawer:()=>toggleDrawer(),
+ nav:b=>{V.view=b.dataset.v;toggleDrawer(false);render()},
+ novo:()=>{const a=newAgent();S.agents[a.id]=a;save('agents/'+a.id);V.view='sheet';V.cur=a.id;V.sec='info';render()},
+ open:b=>{V.view='sheet';V.cur=b.dataset.id;V.sec='info';V.f={};render()},
+ gear:b=>{const id=b.dataset.id,a=S.agents[id];dialog(`<h3>${esc(a.nome)}</h3>`,[['Duplicar',()=>{const c=fix({...clone(a),id:uid(),nome:a.nome+' (cópia)',criado:Date.now()});S.agents[c.id]=c;save('agents/'+c.id);render(false)},'ghost'],['Exportar',()=>{setTimeout(()=>exportBox(a));},'ghost'],['Excluir',()=>{setTimeout(()=>confirmDo(`Excluir ${a.nome}? Isso não pode ser desfeito.`,()=>{delete S.agents[id];save('agents/'+id);render(false)}))},'red']])},
+ imp:()=>dialog(`<h3>Importar agente</h3><p class="note">Cole o texto exportado de uma ficha (um agente ou uma lista).</p><textarea class="ta" id="imj"></textarea>`,[['Cancelar',null,'ghost'],['Importar',b=>{try{let v=JSON.parse(b.querySelector('#imj').value);if(!Array.isArray(v))v=[v];let n=0;for(const x of v){if(!x||typeof x!=='object')continue;const a=fix({...x,id:uid(),criado:Date.now()});S.agents[a.id]=a;save('agents/'+a.id);n++}toast(n?`${n} agente(s) importado(s)`:'Nada para importar');render(false)}catch{toast('Texto inválido.');return false}}]]),
+ secmenu:()=>{const m=$('#secmenu'),o=m.hidden;m.hidden=!o;$('#fab').innerHTML=o?I.x:I.grid;if(o)$('#secbtns').innerHTML=SECS.map(s=>`<button class="${s[0]===V.sec?'on':''}" data-act="sec" data-s="${s[0]}">${s[1]}</button>`).join('')},
+ sec:b=>{V.sec=b.dataset.s;editAttr=false;$('#secmenu').hidden=true;$('#fab').innerHTML=I.grid;render()},
+ tog:b=>{const id=b.dataset.id;open.has(id)?open.delete(id):open.add(id);render(false)},
+ del:b=>{const{o,key}=ctx(b),k=b.dataset.key,i=+b.dataset.i;confirmDo(`Excluir “${o[k][i].nome||'item'}”?`,()=>{o[k].splice(i,1);save(key);render(false)})},
+ new:b=>{const a=A(),k=b.dataset.key,x={id:uid(),nome:{ataques:'Novo ataque',habs:'Nova habilidade',rits:'Novo ritual'}[k],desc:''};if(k==='ataques')Object.assign(x,{teste:'Luta',bon:0,dano:'1d6',crit:'x2',alc:''});if(k==='rits')Object.assign(x,{elem:'Conhecimento',circ:1});a[k].unshift(x);open.add(x.id);V.f[k]='';save('agents/'+a.id);render(false)},
+ newitem:b=>{const a=A(),x={id:uid(),nome:'Novo item',tipo:b.dataset.t,cat:0,esp:1,dano:b.dataset.t==='arma'?'1d6':'',crit:b.dataset.t==='arma'?'x2':'',desc:''};a.itens.unshift(x);open.add(x.id);V.f.itens='';save('agents/'+a.id);render(false)},
+ newnote:b=>{const m=b.dataset.m,x={id:uid(),nome:m==='camp'?'Nova campanha':'Nova ameaça',desc:''};S.misc[m].list.unshift(x);open.add(x.id);save('misc/'+m);render(false)},
+ hbtab:b=>{V.hbTab=b.dataset.t;render(false)},
+ newhb:()=>{const t=V.hbTab,x={id:uid(),nome:{hab:'Nova habilidade',rit:'Novo ritual',item:'Novo item'}[t],desc:''};if(t==='rit')Object.assign(x,{elem:'Conhecimento',circ:1});if(t==='item')Object.assign(x,{tipo:'geral',cat:0,esp:1});S.misc.hb[t].unshift(x);open.add(x.id);save('misc/hb');render(false)},
+ cat:b=>openCatalog(b.dataset.kind),
+ bar:b=>{const a=A(),k=b.closest('.bar').dataset.bar,x=a[k];x.a=Math.max(0,Math.min(+x.m||0,(+x.a||0)+(+b.dataset.d)));save('agents/'+a.id);calc()},
+ editattr:()=>{editAttr=!editAttr;render(false)},
+ rattr:b=>{const k=b.dataset.a;rollTest(A().attr[k],0,'Teste de '+ATN[k].toLowerCase())},
+ rper:b=>{const a=A(),n=b.dataset.n;rollTest(a.attr[PERA[n]],bonus(a,n),n)},
+ ratk:b=>{const a=A(),x=a.ataques[+b.dataset.i],at=PERA[x.teste]||'FOR',t=test(a.attr[at],bonus(a,x.teste)+(+x.bon||0));const m=String(x.crit||'').match(/^\s*(\d+)?\s*\/?\s*x?\s*(\d+)?/i)||[];const marg=+m[1]||20,mult=+m[2]||2,crit=t.pick>=marg;const dmg=rollExpr(x.dano,crit?mult:1);
+  showRoll(x.nome,[{label:`Ataque (${x.teste})`,big:t.tot,det:t.txt,crit:crit?`Crítico! Dano ×${mult}`:''},{label:'Dano',big:dmg?dmg.total:'?',det:dmg?dmg.txt:'Fórmula de dano inválida'}])},
+ rd:()=>{const v=$('#rd')?.value||'';const r=rollExpr(v);if(!r){toast('Use algo como 1d20+5 ou 2d6');return}showRoll(v,[{big:r.total,det:r.txt}])},
+ regra:()=>{const a=A();dialog(`<h3>Personalização</h3><p class="note">Escolha quais recursos a ficha mostra.</p>`,[['Ordem Paranormal (Vida, Sanidade, PE)',()=>{a.regra='op';save('agents/'+a.id);render(false)},a.regra==='op'?'':'ghost'],['Sobrevivendo ao Horror (Vida, Determinação)',()=>{a.regra='sah';save('agents/'+a.id);render(false)},a.regra==='sah'?'':'ghost']])},
+ export:()=>exportBox(A()),
+ cfg:()=>ACT.gear({dataset:{id:V.cur}})
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.closest('#sh'))return;const f=ACT[b.dataset.act];if(!f)return;if(b.id==='secmenu'&&e.target!==b)return;f(b)});
+
+/* ---------- início ---------- */
+$('#burger').innerHTML=I.burger;$('#dclose').innerHTML=I.x;$('#sigil').innerHTML=I.sigil;$('#fab').innerHTML=I.grid;
+const start=h=>{const l=lsLoad();if(l){for(const k in l.agents||{}){const a=fix(l.agents[k]);S.agents[a.id]=a}S.misc=fixMisc(l.misc)}
+ if(h&&h.view){V.view=h.view;V.cur=h.cur;V.sec=h.sec||'info'}
+ render();connect()};
+window.claude?.hot?.snapshot?.(()=>({view:V.view,cur:V.cur,sec:V.sec}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
