@@ -306,6 +306,17 @@ const SKINS=[['Cores',[['ametista','Ametista','#8e24d8','#fff'],['esmeralda','Es
 const SKIN=Object.fromEntries(SKINS.flatMap(g=>g[1]).map(x=>[x[0],x]));
 const hex=(k,sz=40)=>{const s=SKIN[k]||SKIN.quartzo;return`<svg class="hx" width="${sz}" height="${sz}" viewBox="0 0 24 24"><path d="M12 1.5 21.5 7v10L12 22.5 2.5 17V7z" fill="${s[2]}" stroke="${s[2]==='#141414'||s[2]==='#111'?'#555':s[2]}"/><path d="M12 7.5 7.3 15.2h9.4z" fill="none" stroke="${s[3]}" stroke-width="1" opacity=".55"/></svg>`};
 const NEXS=['0%','5%','10%','15%','20%','25%','30%','35%','40%','45%','50%','55%','60%','65%','70%','75%','80%','85%','90%','95%','99%'];
+// PV/PE/SAN por classe: [inicial, ganho por NEX]; PV soma VIG e PE soma PRE nos dois
+const CLS={combatente:{n:'Combatente',pv:[20,4],pe:[2,2],san:[12,3],d:'Treinado para lutar com todo tipo de arma; enfrenta o perigo de frente.'},especialista:{n:'Especialista',pv:[16,3],pe:[3,3],san:[16,4],d:'Confia em técnica, raciocínio e lábia para resolver mistérios.'},ocultista:{n:'Ocultista',pv:[12,2],pe:[4,4],san:[20,5],d:'Estuda o Outro Lado e canaliza rituais paranormais.'}};
+const clsOf=a=>{const c=norm(a.classe);return Object.keys(CLS).find(k=>c.includes(k))};
+const nexLv=n=>{const v=parseInt(n)||0;return v>=99?20:Math.floor(v/5)};
+function recalc(a){if(a.auto===false)return;const lv=nexLv(a.nex),Vg=+a.attr.VIG||0,Pr=+a.attr.PRE||0,k=clsOf(a);
+ const set=(f,m)=>{m=Math.max(0,m);const b=a[f],d=m-(+b.m||0);b.m=m;b.a=Math.max(0,Math.min(m,(+b.a||0)+d))};
+ if(!k){if(norm(a.classe).includes('mundano')){set('vida',8+Vg);set('det',4+Pr);a.peTurno=1}return}
+ if(lv<1)return;const c=CLS[k],n=lv-1;
+ set('vida',c.pv[0]+Vg+n*(c.pv[1]+Vg));set('pe',c.pe[0]+Pr+n*(c.pe[1]+Pr));set('san',c.san[0]+n*c.san[1]);a.peTurno=lv}
+function chooseClass(a,key){dialog(`<h3>Escolher nova classe</h3><p>Para aumentar seu NEX, escolha uma classe.</p>${Object.values(CLS).map((c,i)=>`<button class="opt" data-cl="${i}"><b style="font-size:18px">${c.n}</b><br><span class="note">${c.d}</span></button>`).join('')}`,[['Cancelar',()=>{render(false)},'ghost']]);
+ $('#dbox').addEventListener('click',e=>{const x=e.target.closest('[data-cl]');if(!x)return;a.classe=Object.values(CLS)[+x.dataset.cl].n;if(a.regra==='sah')a.regra='op';recalc(a);save(key);$('#dlg').hidden=true;render(false)})}
 const ATTR=['AGI','FOR','INT','PRE','VIG'];
 const ATN={AGI:'AGILIDADE',FOR:'FORÇA',INT:'INTELECTO',PRE:'PRESENÇA',VIG:'VIGOR'};
 const APOS={AGI:[50,19],INT:[82,39],VIG:[68,80],PRE:[32,80],FOR:[18,39]};
@@ -348,7 +359,7 @@ let V={view:'list',cur:null,thr:null,camp:null,sec:'info',dtab:'comb',ttab:'stat
 let editAttr=false;const open=new Set();
 let db=null,base=null;
 const A=()=>S.agents[V.cur];
-function newAgent(){return{id:uid(),nome:'Novo agente',jogador:'',origem:'',classe:'',foto:'',criado:Date.now(),regra:'op',attr:{AGI:1,FOR:1,INT:1,PRE:1,VIG:1},nex:'5%',peTurno:1,desloc:'9m / 6q',vida:{a:20,m:20},san:{a:12,m:12},pe:{a:2,m:2},det:{a:5,m:5},def:{eq:0,out:0},prot:'',resist:'',profic:'',skin:'quartzo',per:{},ataques:[],itens:[],pp:0,patente:'Recruta',lim:[2,0,0,0],credito:'Baixo',habs:[],rits:[],dt:12,desc:{anot:'',apar:'',pers:'',hist:'',obj:''}}}
+function newAgent(){return{id:uid(),nome:'Novo agente',jogador:'',origem:'',classe:'',foto:'',criado:Date.now(),regra:'op',attr:{AGI:1,FOR:1,INT:1,PRE:1,VIG:1},nex:'5%',peTurno:1,desloc:'9m / 6q',vida:{a:20,m:20},san:{a:12,m:12},pe:{a:2,m:2},det:{a:5,m:5},def:{eq:0,out:0},prot:'',resist:'',profic:'',skin:'quartzo',auto:true,per:{},ataques:[],itens:[],pp:0,patente:'Recruta',lim:[2,0,0,0],credito:'Baixo',habs:[],rits:[],dt:12,desc:{anot:'',apar:'',pers:'',hist:'',obj:''}}}
 const P0=n=>({id:uid(),nome:n,expr:'1d20'});
 function newThreat(){return{id:uid(),nome:'Nova ameaça',foto:'',vd:0,tipo:'',criado:Date.now(),vida:{a:10,m:10},attr:{AGI:1,FOR:1,INT:1,PRE:1,VIG:1},def:10,desloc:'9m / 6q',pers:['Percepção','Iniciativa','Fortitude','Reflexos','Vontade'].map(P0),sentidos:'',resist:'',elem:'',pp:{dt:0,dano:''},acoes:[],poderes:[],desc:''}}
 function newCamp(){return{id:uid(),nome:'Nova campanha',capa:'',criado:Date.now(),agentes:[],notas:'',jog:'',combates:[]}}
@@ -610,6 +621,7 @@ function calc(){const a=A();
  $$('.bar').forEach(el=>{const o=ctx(el).o;const b=o?.[el.dataset.bar];if(!b)return;const p=Math.max(0,Math.min(100,+b.m?(+b.a/+b.m)*100:0));el.querySelector('.fill').style.width=p+'%';el.querySelectorAll('input').forEach(i=>{if(i!==document.activeElement)i.value=getP(o,i.dataset.k)})});
  if(V.view!=='sheet'||!a)return;
  $$('[data-calc]').forEach(el=>{const k=el.dataset.calc;let v='';if(k==='def')v=defesa(a);else if(k==='bloq')v=bonus(a,'Fortitude');else if(k==='esq')v=defesa(a)+bonus(a,'Reflexos');else if(k==='cmax')v=cargaMax(a);else if(k==='carga')v=String(carga(a)).replace('.',',');else if(k.startsWith('inv'))v=noInv(a)[+k[3]];else if(k.startsWith('b:'))v=bonus(a,k.slice(2));el.textContent=v});
+ $$('[data-k=peTurno]').forEach(i=>{if(i!==document.activeElement)i.value=a.peTurno});
  $$('[data-per]').forEach(r=>{const on=(+pr(a,r.dataset.per).t||0)>0;r.querySelectorAll('span,input').forEach(x=>x.classList.toggle('tr2',on))});
 }
 
@@ -619,7 +631,11 @@ app.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.f!=null){V.f[t.dataset.f]=t.value;const l=$('#lst');if(l){l.innerHTML=V.view==='list'?agentCards():V.view==='threats'?threatCards():accList(A(),t.dataset.f,t.value);calc()}return}
  const k=t.dataset.k;if(!k)return;const{o,key}=ctx(t);if(!o)return;
  let v=t.value;if(t.type==='number'||t.dataset.num!=null)v=v===''?0:+v;
+ const oldLv=k==='nex'?nexLv(o.nex):0;
  setP(o,k,v);
+ if(key.startsWith('agents')&&['nex','classe','attr.VIG','attr.PRE'].includes(k)){
+  if(k==='nex'&&nexLv(v)>oldLv&&!clsOf(o)&&o.auto!==false){save(key);chooseClass(o,key);return}
+  recalc(o);if(k==='nex'){save(key);render(false);return}}
  if(k==='patente'&&key.startsWith('agents')){const p=PAT.find(p=>p[0]===v);if(p){o.lim=[...p[2]];o.credito=p[3];save(key);render(false);return}}
  save(key);calc();
 });
@@ -663,7 +679,7 @@ const ACT={
  rd:()=>{const v=$('#rd')?.value||'';const r=rollExpr(v);if(!r){toast('Use algo como 1d20+5 ou 2d6');return}rollToast(v,r.total,r.txt)},
  rclose:()=>{$('#rollt').hidden=true},
  skin:()=>{const a=A();dialog(`<h3>Skins de dados</h3>${SKINS.map(g=>`<p class="note" style="margin:0;color:#fff;font-size:15px">${g[0]}</p><div class="skins">${g[1].map(x=>`<button data-sk="${x[0]}" class="${a.skin===x[0]?'on':''}">${hex(x[0],38)}| ${x[1]}</button>`).join('')}</div>`).join('')}`,[['Fechar',null,'ghost']]);$('#dbox').addEventListener('click',e=>{const x=e.target.closest('[data-sk]');if(!x)return;a.skin=x.dataset.sk;save('agents/'+a.id);$('#dlg').hidden=true;toast('Skin escolhida')})},
- regra:()=>{const a=A();dialog(`<h3>Personalização</h3><p class="note">Escolha quais recursos a ficha mostra.</p>`,[['Ordem Paranormal (Vida, Sanidade, PE)',()=>{a.regra='op';save('agents/'+a.id);render(false)},a.regra==='op'?'':'ghost'],['Sobrevivendo ao Horror (Vida, Determinação)',()=>{a.regra='sah';save('agents/'+a.id);render(false)},a.regra==='sah'?'':'ghost']])},
+ regra:()=>{const a=A();dialog(`<h3>Personalização</h3><p class="note">Escolha quais recursos a ficha mostra. Com o cálculo automático, PV, PE, Sanidade e PE por turno mudam quando você troca NEX, classe, Vigor ou Presença.</p>`,[['Ordem Paranormal (Vida, Sanidade, PE)',()=>{a.regra='op';save('agents/'+a.id);render(false)},a.regra==='op'?'':'ghost'],['Sobrevivendo ao Horror (Vida, Determinação)',()=>{a.regra='sah';save('agents/'+a.id);render(false)},a.regra==='sah'?'':'ghost'],[`Cálculo automático: ${a.auto===false?'desligado':'ligado'}`,()=>{a.auto=a.auto===false;recalc(a);save('agents/'+a.id);render(false);toast(a.auto?'PV, PE, SAN e PE/turno seguem classe e NEX':'Valores agora são manuais')},'ghost']])},
  export:()=>exportBox(A()),
  cfg:()=>ACT.gear({dataset:{id:V.cur}}),
  // ameaças

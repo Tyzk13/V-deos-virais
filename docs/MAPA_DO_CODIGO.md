@@ -14,7 +14,7 @@ Para ler uma função: Read com `offset` = linha e `limit` ≈ 40–80. Não lei
 
 | Arquivo | Linhas | Tamanho |
 |---|---|---|
-| `ficha-paranormal/index.html` | 716 | 87 KB |
+| `ficha-paranormal/index.html` | 732 | 89 KB |
 | `gerador/__init__.py` | 1 | 0 KB |
 | `gerador/alinhamento.py` | 300 | 11 KB |
 | `gerador/audio.py` | 271 | 10 KB |
@@ -35,7 +35,7 @@ Outros textos: `CLAUDE.md`, `README.md`, `videos/ia_dominou.srt`, `videos/ia_dom
 ## Funções, classes e exports (linha)
 
 ### `ficha-paranormal/index.html`
-`esc` 282 · `norm` 283 · `uid` 284 · `clone` 285 · `wide` 286 · `hex` 307 · `L` 325 · `W` 334 · `G` 335 · `HB0` 345 · `A` 350 · `newAgent` 351 · `P0` 352 · `newThreat` 353 · `newCamp` 354 · `merge` 355 · `img` 360 · `fixA` 361 · `fixT` 362 · `fixC` 363 · `fixHB` 365 · `migrateOld` 367 · `lsLoad` 372 · `lsSave` 373 · `save` 375 · `getDoc` 376 · `flush` 377 · `status` 379 · `connect` 380 · `getP` 404 · `setP` 405 · `pr` 406 · `bonus` 407 · `defesa` 408 · `cargaMax` 409 · `carga` 410 · `noInv` 411 · `fdate` 412 · `dialog` 414 · `confirmDo` 416 · `ctx` 417 · `d` 420 · `rollExpr` 421 · `test` 424 · `rollPer` 425 · `showRoll` 426 · `rollTest` 428 · `catEntries` 431 · `catSub` 437 · `openCatalog` 438 · `tabs` 442 · `chips` 443 · `drawList` 444 · `draw` 446 · `closeSheet` 462 · `addFromCat` 464 · `fld` 472 · `inp` 473 · `sel` 474 · `ta` 475 · `accList` 493 · `bar` 497 · `tools` 500 · `fotoA` 501 · `fields` 503 · `deskSheet` 540 · `threatView` 555 · `campCards` 562 · `agCard` 564 · `campView` 565 · `combat` 572 · `agentCards` 577 · `threatCards` 580 · `render` 599 · `calc` 608 · `readImg` 630 · `toggleDrawer` 633 · `exportBox` 634 · `CB` 636 · `partFromAgent` 637 · `start` 707
+`esc` 282 · `norm` 283 · `uid` 284 · `clone` 285 · `wide` 286 · `hex` 307 · `clsOf` 311 · `nexLv` 312 · `recalc` 313 · `set` 314 · `chooseClass` 318 · `L` 336 · `W` 345 · `G` 346 · `HB0` 356 · `A` 361 · `newAgent` 362 · `P0` 363 · `newThreat` 364 · `newCamp` 365 · `merge` 366 · `img` 371 · `fixA` 372 · `fixT` 373 · `fixC` 374 · `fixHB` 376 · `migrateOld` 378 · `lsLoad` 383 · `lsSave` 384 · `save` 386 · `getDoc` 387 · `flush` 388 · `status` 390 · `connect` 391 · `getP` 415 · `setP` 416 · `pr` 417 · `bonus` 418 · `defesa` 419 · `cargaMax` 420 · `carga` 421 · `noInv` 422 · `fdate` 423 · `dialog` 425 · `confirmDo` 427 · `ctx` 428 · `d` 431 · `rollExpr` 432 · `test` 435 · `rollPer` 436 · `showRoll` 437 · `rollTest` 439 · `catEntries` 442 · `catSub` 448 · `openCatalog` 449 · `tabs` 453 · `chips` 454 · `drawList` 455 · `draw` 457 · `closeSheet` 473 · `addFromCat` 475 · `fld` 483 · `inp` 484 · `sel` 485 · `ta` 486 · `accList` 504 · `bar` 508 · `tools` 511 · `fotoA` 512 · `fields` 514 · `deskSheet` 551 · `threatView` 566 · `campCards` 573 · `agCard` 575 · `campView` 576 · `combat` 583 · `agentCards` 588 · `threatCards` 591 · `render` 610 · `calc` 619 · `readImg` 646 · `toggleDrawer` 649 · `exportBox` 650 · `CB` 652 · `partFromAgent` 653 · `start` 723
 
 ### `gerador/alinhamento.py`
 `carregar` 15 · `trechos_de_fala` 22 · `alinhar` 50 · `_distribuir` 85 · `palavras_nos_trechos` 96 · `real` 142 · `detectar_bips` 152 · `frases` 185 · `prever_inicios` 204 · `feats` 216 · `alinhar_frases` 241 · `prior` 251 · `mesma_cena` 263
