@@ -14,6 +14,7 @@ Para ler uma função: Read com `offset` = linha e `limit` ≈ 40–80. Não lei
 
 | Arquivo | Linhas | Tamanho |
 |---|---|---|
+| `ficha-paranormal/index.html` | 716 | 87 KB |
 | `gerador/__init__.py` | 1 | 0 KB |
 | `gerador/alinhamento.py` | 300 | 11 KB |
 | `gerador/audio.py` | 271 | 10 KB |
@@ -32,6 +33,9 @@ Para ler uma função: Read com `offset` = linha e `limit` ≈ 40–80. Não lei
 Outros textos: `CLAUDE.md`, `README.md`, `videos/ia_dominou.srt`, `videos/ia_dominou_legenda_post.txt`, `videos/ia_dominou_roteiro.txt`, `videos/ilha_canibais.srt`, `videos/ilha_canibais_legenda_post.txt`, `videos/ilha_canibais_roteiro.txt`, `videos/naruto_presidente.srt`, `videos/naruto_presidente_legenda_post.txt`, `videos/naruto_presidente_roteiro.txt`
 
 ## Funções, classes e exports (linha)
+
+### `ficha-paranormal/index.html`
+`esc` 282 · `norm` 283 · `uid` 284 · `clone` 285 · `wide` 286 · `hex` 307 · `L` 325 · `W` 334 · `G` 335 · `HB0` 345 · `A` 350 · `newAgent` 351 · `P0` 352 · `newThreat` 353 · `newCamp` 354 · `merge` 355 · `img` 360 · `fixA` 361 · `fixT` 362 · `fixC` 363 · `fixHB` 365 · `migrateOld` 367 · `lsLoad` 372 · `lsSave` 373 · `save` 375 · `getDoc` 376 · `flush` 377 · `status` 379 · `connect` 380 · `getP` 404 · `setP` 405 · `pr` 406 · `bonus` 407 · `defesa` 408 · `cargaMax` 409 · `carga` 410 · `noInv` 411 · `fdate` 412 · `dialog` 414 · `confirmDo` 416 · `ctx` 417 · `d` 420 · `rollExpr` 421 · `test` 424 · `rollPer` 425 · `showRoll` 426 · `rollTest` 428 · `catEntries` 431 · `catSub` 437 · `openCatalog` 438 · `tabs` 442 · `chips` 443 · `drawList` 444 · `draw` 446 · `closeSheet` 462 · `addFromCat` 464 · `fld` 472 · `inp` 473 · `sel` 474 · `ta` 475 · `accList` 493 · `bar` 497 · `tools` 500 · `fotoA` 501 · `fields` 503 · `deskSheet` 540 · `threatView` 555 · `campCards` 562 · `agCard` 564 · `campView` 565 · `combat` 572 · `agentCards` 577 · `threatCards` 580 · `render` 599 · `calc` 608 · `readImg` 630 · `toggleDrawer` 633 · `exportBox` 634 · `CB` 636 · `partFromAgent` 637 · `start` 707
 
 ### `gerador/alinhamento.py`
 `carregar` 15 · `trechos_de_fala` 22 · `alinhar` 50 · `_distribuir` 85 · `palavras_nos_trechos` 96 · `real` 142 · `detectar_bips` 152 · `frases` 185 · `prever_inicios` 204 · `feats` 216 · `alinhar_frases` 241 · `prior` 251 · `mesma_cena` 263
